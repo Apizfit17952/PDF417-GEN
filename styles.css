@@ -1,0 +1,177 @@
+/* Reset some defaults */
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    min-height: 100vh;
+    color: #222;
+    /* Add background image */
+    background-image: url('backgound image.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center center;
+}
+
+.container {
+    max-width: 600px;
+    margin: 40px auto;
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 6px 32px rgba(0,0,0,0.08), 0 1.5px 4px rgba(0,0,0,0.04);
+    padding: 36px 32px 32px 32px;
+}
+
+h1 {
+    text-align: center;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #2d3748;
+    margin-bottom: 28px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 22px;
+}
+
+label {
+    font-size: 1rem;
+    color: #4a5568;
+    margin-bottom: 2px;
+}
+
+input[type="text"], input[type="file"] {
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 1rem;
+    background: #f1f5f9;
+    transition: border 0.2s;
+}
+input[type="text"]:focus, input[type="file"]:focus {
+    border: 1.5px solid #4299e1;
+    outline: none;
+}
+
+button {
+    background: linear-gradient(90deg, #4299e1 0%, #3182ce 100%);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(66,153,225,0.08);
+    transition: background 0.2s, transform 0.1s;
+    margin-top: 6px;
+}
+button:hover, button:focus {
+    background: linear-gradient(90deg, #2563eb 0%, #1e40af 100%);
+    transform: translateY(-2px) scale(1.03);
+}
+
+#barcodeCanvas, .bulk-barcode-canvas {
+    display: block;
+    margin: 18px auto 8px auto;
+    background: #f8fafc;
+    border-radius: 10px;
+    box-shadow: 0 1.5px 8px rgba(0,0,0,0.06);
+}
+
+#bulkBarcodesContainer {
+    margin-top: 30px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 32px 18px;
+    justify-items: center;
+}
+
+.barcode-card {
+    background: #f9fafb;
+    border-radius: 14px;
+    box-shadow: 0 1.5px 8px rgba(0,0,0,0.04);
+    padding: 18px 12px 16px 12px;
+    width: 260px;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Center card content */
+    transition: box-shadow 0.2s;
+}
+
+.barcode-text-container {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 8px;
+    padding: 0 5px;
+    box-sizing: border-box;
+}
+
+.runner-name,
+.runner-id {
+    font-family: "Courier New", Courier, monospace;
+    font-weight: bold;
+    font-size: 10pt;
+}
+
+.barcode-card:hover {
+    box-shadow: 0 4px 18px rgba(66,153,225,0.10);
+}
+
+.barcode-card > div {
+    text-align: center;
+    font-size: 1.08rem;
+    color: #374151;
+    margin-bottom: 6px;
+}
+
+.barcode-card canvas {
+    display: block;
+    margin: 12px auto 8px auto;
+    background: #f8fafc;
+    border-radius: 8px;
+    box-shadow: 0 1.5px 8px rgba(0,0,0,0.06);
+    width: 220px !important;
+    height: 110px !important;
+}
+
+.barcode-card button {
+    margin-bottom: 0;
+    width: 100%;
+}
+
+#bulkBarcodesContainer hr {
+    display: none;
+}
+
+#paginationControls {
+    margin-top: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+}
+
+#paginationControls button {
+    min-width: 100px;
+}
+
+#pageInfo {
+    font-size: 1.08rem;
+    color: #2d3748;
+    font-weight: 500;
+}
+
+@media (max-width: 700px) {
+    .container {
+        padding: 18px 4vw 18px 4vw;
+    }
+    #barcodeCanvas, .bulk-barcode-canvas {
+        width: 98% !important;
+        height: auto !important;
+    }
+}
